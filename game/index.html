@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunnybrook Garden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title">🌻 Sunnybrook Garden</div>
+    <div id="stats">
+      <span class="stat">🪙 <b id="coins">40</b> coins</span>
+      <span class="stat">⭐ Level <b id="level">1</b> · <b id="xp">0</b>/30 XP</span>
+      <span class="stat">🧺 Harvested <b id="harvested">0</b></span>
+    </div>
+    <div id="calendar" title="Season calendar"></div>
+  </header>
+
+  <div id="middle">
+    <div id="garden-wrap">
+      <canvas id="garden" width="860" height="560"></canvas>
+      <div id="hint">Click a bed with the selected tool. Keys: 1 Trowel · 2 Watering Can · 3 Hoe · 4 Basket · Space End Day · S Sell All</div>
+    </div>
+
+    <aside id="side">
+      <section id="toolbelt">
+        <h2>In hand</h2>
+        <div id="tools"></div>
+        <div id="hand-slot"></div>
+      </section>
+
+      <section id="seeds">
+        <h2>🌱 Seed pouch</h2>
+        <div id="seed-list"></div>
+      </section>
+
+      <section id="harvest">
+        <h2>🧺 Harvest basket</h2>
+        <div id="harvest-list"></div>
+        <button id="sell-btn">Sell all harvest (+coins)</button>
+      </section>
+
+      <section id="season-box">
+        <h2>📅 Season</h2>
+        <div id="season-info"></div>
+        <div id="weather"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer id="bottombar">
+    <div id="log">Welcome to Sunnybrook! Plant seeds, keep them watered, and harvest before the season turns.</div>
+    <button id="end-day-btn">🌙 End Day (Space)</button>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <h2 id="overlay-title"></h2>
+      <div id="overlay-body"></div>
+      <button id="overlay-btn">Keep gardening</button>
+    </div>
+  </div>
+</div>
+<script src="src/crops.js"></script>
+<script src="src/state.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

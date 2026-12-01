@@ -1,0 +1,97 @@
+/* Sunnybrook Garden — the garden's own palette, flat 2D, no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background: #f6e8c8;
+  color: #3d2c14;
+}
+#app { width: 1280px; margin: 0 auto; padding: 10px 14px; }
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  background: #7fb069; color: #fff;
+  border-radius: 12px; padding: 10px 16px;
+  border-bottom: 5px solid #588157;
+}
+#title { font-size: 28px; font-weight: bold; letter-spacing: 1px; white-space: nowrap; }
+#stats { display: flex; gap: 14px; font-size: 16px; white-space: nowrap; }
+.stat { background: rgba(255,255,255,.18); border-radius: 8px; padding: 4px 10px; }
+#calendar { margin-left: auto; display: flex; gap: 3px; align-items: center; }
+.cal-day {
+  width: 26px; height: 26px; line-height: 26px; text-align: center;
+  border-radius: 6px; background: rgba(255,255,255,.22);
+  font-size: 13px; font-weight: bold;
+}
+.cal-day.today { background: #ffd23f; color: #3d2c14; outline: 2px solid #fff; }
+.cal-day.past { opacity: .45; }
+.cal-day.bonus { box-shadow: inset 0 -4px 0 #ffd23f; }
+#middle { display: flex; gap: 14px; margin-top: 12px; }
+#garden-wrap { flex: 0 0 860px; }
+#garden {
+  display: block; border-radius: 14px;
+  background: #a3b18a; border: 4px solid #588157;
+  cursor: crosshair;
+}
+#hint { margin-top: 8px; font-size: 13px; color: #6b5844; }
+#side { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+#side section {
+  background: #fff8e7; border: 2px solid #d9b380;
+  border-radius: 12px; padding: 10px 12px;
+}
+#side h2 { font-size: 16px; margin-bottom: 8px; color: #588157; }
+#tools { display: flex; gap: 8px; }
+.tool {
+  flex: 1; text-align: center; padding: 8px 4px; cursor: pointer;
+  border-radius: 10px; background: #f1e3c0; border: 2px solid transparent;
+  font-size: 13px;
+}
+.tool .icon { font-size: 26px; display: block; }
+.tool.selected { border-color: #e07a2f; background: #ffe8c9; }
+.tool .key { color: #9a7b4f; font-size: 11px; }
+#hand-slot {
+  margin-top: 8px; text-align: center; font-size: 15px;
+  background: #e9f5d6; border-radius: 8px; padding: 6px;
+}
+.seed-row, .harvest-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 6px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+.seed-row:hover { background: #f1e3c0; }
+.seed-row.selected { background: #ffe8c9; outline: 2px solid #e07a2f; }
+.seed-row.locked { opacity: .45; cursor: not-allowed; }
+.seed-row .dot { font-size: 20px; }
+.seed-row .name { flex: 1; }
+.seed-row .count { font-weight: bold; }
+.seed-row .price { color: #9a7b4f; font-size: 12px; }
+.buy-btn {
+  border: none; background: #e07a2f; color: #fff; border-radius: 6px;
+  padding: 3px 8px; cursor: pointer; font-size: 12px; font-weight: bold;
+}
+.buy-btn:disabled { background: #c9b896; cursor: not-allowed; }
+.harvest-row .value { color: #588157; font-weight: bold; }
+#sell-btn, #end-day-btn, #overlay-btn {
+  border: none; cursor: pointer; font-weight: bold; border-radius: 10px;
+}
+#sell-btn {
+  width: 100%; margin-top: 8px; padding: 9px;
+  background: #588157; color: #fff; font-size: 15px;
+}
+#season-info, #weather { font-size: 14px; line-height: 1.5; }
+#bottombar {
+  display: flex; gap: 14px; align-items: center; margin-top: 12px;
+  background: #fff8e7; border: 2px solid #d9b380;
+  border-radius: 12px; padding: 10px 14px;
+}
+#log { flex: 1; font-size: 15px; }
+#end-day-btn { padding: 10px 18px; background: #3a5a8c; color: #fff; font-size: 15px; }
+#overlay {
+  position: fixed; inset: 0; background: rgba(40,30,10,.55);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#overlay.hidden { display: none; }
+#overlay-card {
+  background: #fff8e7; border-radius: 16px; padding: 24px 30px;
+  border: 3px solid #d9b380; max-width: 520px; text-align: center;
+}
+#overlay-card h2 { font-size: 24px; margin-bottom: 12px; color: #588157; }
+#overlay-body { font-size: 16px; line-height: 1.6; margin-bottom: 16px; text-align: left; }
+#overlay-btn { padding: 10px 22px; background: #e07a2f; color: #fff; font-size: 16px; }
